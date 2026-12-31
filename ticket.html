@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Your Ticket | Brenda Pool Party Florida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --neon-pink: #ff2a85; --neon-blue: #00f0ff; --dark: #0a0a16; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--dark); color: #fff; padding: 20px; }
+    .container { max-width: 600px; margin: 30px auto; background: #141428; padding: 30px; border-radius: 15px; border: 1px solid var(--neon-blue); box-shadow: 0 0 25px rgba(0, 240, 255, 0.2); }
+    h1 { color: var(--neon-pink); text-align: center; font-size: 1.8rem; text-transform: uppercase; }
+    .note { text-align: center; font-size: 0.9rem; color: #ccc; margin-bottom: 25px; }
+    label { display: block; margin-top: 15px; font-weight: 700; color: var(--neon-blue); }
+    input, select, textarea { width: 100%; padding: 12px; margin-top: 6px; border-radius: 8px; border: 1px solid #333; background: #0a0a16; color: #fff; font-size: 1rem; }
+    .radio-group { display: grid; gap: 10px; margin-top: 10px; }
+    .radio-option { background: #0a0a16; padding: 12px; border-radius: 8px; border: 1px solid #333; cursor: pointer; display: flex; align-items: center; gap: 10px; }
+    .radio-option:hover { border-color: var(--neon-pink); }
+    .submit-btn { width: 100%; padding: 15px; background: var(--neon-pink); color: #fff; border: none; border-radius: 50px; font-weight: 900; font-size: 1.1rem; margin-top: 25px; cursor: pointer; text-transform: uppercase; }
+    .submit-btn:hover { background: var(--neon-blue); color: #000; }
+    .chime-info { background: rgba(0, 240, 255, 0.1); border-left: 4px solid var(--neon-blue); padding: 12px; margin-top: 12px; font-size: 0.9rem; border-radius: 4px; }
+    .back-link { display: block; text-align: center; margin-top: 20px; color: var(--neon-blue); text-decoration: none; }
+    #successMsg { display: none; margin-top: 20px; padding: 20px; background: rgba(0,255,136,0.1); border: 1px solid #00ff88; border-radius: 10px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Get Your Ticket</h1>
+    <p class="note">🔒 Hotel address is sent after payment confirmation. 21+ Event.</p>
+    <form id="ticketForm" action="https://formsubmit.co/Brendapeters2442@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New Pool Party Ticket Order - Brenda Pool Party Florida">
+      <input type="hidden" name="_captcha" value="false">
+
+      <label for="tier">1. Select Ticket Tier</label>
+      <select name="Ticket Tier" id="tier" required>
+        <option value="Early Bird - $50">Early Bird - $50</option>
+        <option value="General - $50">General - $50</option>
+        <option value="VIP - $200">VIP - $200</option>
+        <option value="VVIP - $500">VVIP - $500</option>
+        <option value="Birthday Girl (Private Inquiry)">Birthday Girl (Private Inquiry)</option>
+      </select>
+
+      <label>2. Choose Payment Method</label>
+      <div class="radio-group">
+        <label class="radio-option"><input type="radio" name="Payment Method" value="Chime" required onchange="toggleChime(true)"> Chime</label>
+        <div id="chimeInfo" class="chime-info" style="display:none;">
+          <strong>Chime Pay Anyone:</strong><br>
+          📞 402-739-9982<br>
+          ✉️ Brendapeters2442@gmail.com<br>
+          <em>Send payment via Chime, then submit this form!</em>
+        </div>
+        <label class="radio-option"><input type="radio" name="Payment Method" value="Gift Card" onchange="toggleChime(false)"> Gift Card (Instructions sent manually)</label>
+        <label class="radio-option"><input type="radio" name="Payment Method" value="Cryptocurrency" onchange="toggleChime(false)"> Cryptocurrency (Wallet sent manually)</label>
+        <label class="radio-option"><input type="radio" name="Payment Method" value="OnePay" onchange="toggleChime(false)"> OnePay (Tag sent manually)</label>
+      </div>
+
+      <label for="name">Full Name</label>
+      <input type="text" name="Full Name" id="name" required>
+
+      <label for="phone">Phone Number</label>
+      <input type="tel" name="Phone Number" id="phone" required>
+
+      <label for="email">Email Address</label>
+      <input type="email" name="Email Address" id="email" required>
+
+      <label for="preferred">Preferred Contact Method</label>
+      <select name="Preferred Contact Method" id="preferred" required>
+        <option value="Text / Phone Call">Text / Phone Call</option>
+        <option value="Email">Email</option>
+      </select>
+
+      <label for="notes">Notes (optional)</label>
+      <textarea name="Notes" id="notes" rows="2"></textarea>
+
+      <button type="submit" class="submit-btn">Submit Order</button>
+    </form>
+
+    <div id="successMsg">
+      <h3>Order Received! 🎉</h3>
+      <p>Once payment is confirmed, Brenda will send your PDF ticket, secret code, and hotel address via your preferred contact method.</p>
+    </div>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+
+  <script>
+    // Auto-select tier from URL
+    const params = new URLSearchParams(window.location.search);
+    const tierParam = params.get('tier');
+    if (tierParam) {
+      const select = document.getElementById('tier');
+      for (let i = 0; i < select.options.length; i++) {
+        if (select.options[i].value.includes(tierParam)) select.selectedIndex = i;
+      }
+    }
+    function toggleChime(show) {
+      document.getElementById('chimeInfo').style.display = show ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
