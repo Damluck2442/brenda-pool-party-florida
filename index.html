@@ -105,35 +105,37 @@
   </div>
 
   <script>
-    alert("SCRIPT RUNNING - date is: " + new Date().toString());
-    // Countdown to January 13, 2027 at 10:00 PM
-    const targetDate = new Date(2026, 0, 13, 22, 0, 0).getTime();
+  (function () {
+    var target = new Date(2026, 0, 13, 22, 0, 0).getTime(); // Jan 13, 2027 10 PM
 
-    function updateCountdown() {
-      const now = new Date().getTime();
-      let diff = targetDate - now;
+    function tick() {
+      var now = Date.now();
+      var diff = target - now;
+      var dEl = document.getElementById('days');
+      var hEl = document.getElementById('hours');
+      var mEl = document.getElementById('mins');
+      var sEl = document.getElementById('secs');
 
-      if (diff <= 0) {
-        document.getElementById('days').innerText = '0';
-        document.getElementById('hours').innerText = '0';
-        document.getElementById('mins').innerText = '0';
-        document.getElementById('secs').innerText = '0';
+      if (!dEl || !hEl || !mEl || !sEl) {
+        document.body.insertAdjacentHTML('beforeend',
+          '<div style="color:red;font-size:20px;padding:20px">DEBUG: countdown elements not found</div>');
         return;
       }
 
-      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      if (diff <= 0) {
+        dEl.textContent = '0'; hEl.textContent = '0'; mEl.textContent = '0'; sEl.textContent = '0';
+        return;
+      }
 
-      document.getElementById('days').innerText = d;
-      document.getElementById('hours').innerText = h;
-      document.getElementById('mins').innerText = m;
-      document.getElementById('secs').innerText = s;
+      dEl.textContent = Math.floor(diff / 86400000);
+      hEl.textContent = Math.floor((diff % 86400000) / 3600000);
+      mEl.textContent = Math.floor((diff % 3600000) / 60000);
+      sEl.textContent = Math.floor((diff % 60000) / 1000);
     }
 
-    updateCountdown();
-    setInterval(updateCountdown, 1000);
-  </script>
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
 </body>
 </html>
