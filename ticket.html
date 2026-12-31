@@ -28,9 +28,7 @@
   <div class="container">
     <h1>Get Your Ticket</h1>
     <p class="note">🔒 Hotel address is sent after payment confirmation. 21+ Event.</p>
-    <form id="ticketForm" action="https://formsubmit.co/Brendapeters2442@gmail.com" method="POST">
-      <input type="hidden" name="_subject" value="New Pool Party Ticket Order - Brenda Pool Party Florida">
-      <input type="hidden" name="_captcha" value="false">
+    <form id="ticketForm" action="https://formspree.io/f/mpprnybp" method="POST">
 
       <label for="tier">1. Select Ticket Tier</label>
       <select name="Ticket Tier" id="tier" required>
@@ -85,7 +83,6 @@
   </div>
 
   <script>
-    // Auto-select tier from URL
     const params = new URLSearchParams(window.location.search);
     const tierParam = params.get('tier');
     if (tierParam) {
