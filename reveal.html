@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reveal Location | Brenda Pool Party Florida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root { --neon-pink: #ff2a85; --neon-blue: #00f0ff; --dark: #0a0a16; }
+    body { font-family: 'Montserrat', sans-serif; background: var(--dark); color: #fff; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .container { max-width: 500px; width: 100%; background: #141428; padding: 35px; border-radius: 15px; border: 1px solid var(--neon-blue); text-align: center; box-shadow: 0 0 25px rgba(0, 240, 255, 0.2); }
+    h1 { color: var(--neon-pink); font-size: 1.8rem; text-transform: uppercase; margin-bottom: 10px; }
+    p { color: #ccc; margin-bottom: 20px; font-size: 0.95rem; }
+    input { width: 100%; padding: 14px; border-radius: 8px; border: 1px solid #333; background: #0a0a16; color: #fff; font-size: 1.1rem; text-align: center; text-transform: uppercase; letter-spacing: 2px; }
+    button { width: 100%; padding: 14px; margin-top: 15px; background: var(--neon-pink); color: #fff; border: none; border-radius: 50px; font-weight: 900; font-size: 1rem; cursor: pointer; text-transform: uppercase; }
+    button:hover { background: var(--neon-blue); color: #000; }
+    #error { color: #ff4d4d; margin-top: 15px; display: none; font-weight: 700; }
+    #result { display: none; margin-top: 25px; padding: 20px; background: rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; border-radius: 10px; }
+    #result h2 { color: #00ff88; margin-bottom: 8px; }
+    .address { font-size: 1.2rem; font-weight: 700; color: #fff; margin: 10px 0; }
+    .back-link { display: block; margin-top: 20px; color: var(--neon-blue); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Reveal Location 🔒</h1>
+    <p>Enter the secret code from your PDF ticket to unlock the hotel address.</p>
+    <input type="text" id="codeInput" placeholder="ENTER CODE">
+    <button onclick="checkCode()">Unlock Address</button>
+    <div id="error">Invalid code. Please check your PDF ticket or contact Brenda at 402-739-9982.</div>
+    <div id="result">
+      <h2>🎉 Location Unlocked!</h2>
+      <p>Your pool party is at:</p>
+      <div class="address">Hilton Garden Inn Miami Brickell South</div>
+      <p>Night Party • January 13 • 21+</p>
+      <p style="margin-top:10px; font-size:0.85rem;">Dress Like a King and Queen that you are. 👑</p>
+    </div>
+    <a href="index.html" class="back-link">← Back to Home</a>
+  </div>
+
+  <script>
+    // SHA-256 hash of your valid codes.
+    // IMPORTANT: Replace the hash below with the SHA-256 hash of your chosen secret code(s).
+    // Default demo code here is: KINGQUEEN2025 -> hash below
+    // You can generate more hashes at: https://emn178.github.io/online-tools/sha256.html
+    const validHashes = [
+      "d3cfce069b8d047957cb8bba15e4fc90f3fe9e393fdfe6271820b316167532f4" // Replace with hash of YOUR code (demo is "1")
+    ];
+
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message.trim().toUpperCase());
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function checkCode() {
+      const input = document.getElementById('codeInput').value;
+      const hash = await sha256(input);
+      if (validHashes.includes(hash)) {
+        document.getElementById('result').style.display = 'block';
+        document.getElementById('error').style.display = 'none';
+      } else {
+        document.getElementById('result').style.display = 'none';
+        document.getElementById('error').style.display = 'block';
+      }
+    }
+  </script>
+</body>
+</html>
